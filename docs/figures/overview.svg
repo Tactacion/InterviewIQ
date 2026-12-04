@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: the browser page sends webcam frames and answers to the Flask routes in app.py. The routes run BehaviorAnalyzer on each frame, ask the Gemini API for questions and feedback, use the microphone and speakers of the Flask machine through speech_processor.py, keep sessions in an in-memory dict and write frame records to MongoDB or a file.">
+  <title>Interview IQ overview</title>
+  <desc>Webcam video reaches the browser page, which exchanges frames, answers, metrics and feedback with the Flask routes. Inside the Flask process the routes call BehaviorAnalyzer and the speech functions and keep a sessions dict. Outside it are the Gemini API, the Google Speech API, the microphone and speakers of the Flask machine, and MongoDB or a file for frame records.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card -->
+  <rect x="0.5" y="0.5" width="919" height="519" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the Flask process -->
+  <rect x="36" y="132" width="648" height="244" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="52" y="154" font-size="12" fill="#898781">Flask process (port 5004)</text>
+
+  <!-- row 1: browser side and storage -->
+  <rect x="56" y="40" width="168" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="140" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Webcam</text>
+  <text x="140" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">getUserMedia()</text>
+
+  <rect x="276" y="40" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="360" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Browser page</text>
+  <text x="360" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">frontend/static/js</text>
+
+  <rect x="716" y="40" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="800" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">MongoDB or file</text>
+  <text x="800" y="87" text-anchor="middle" font-size="12" fill="#52514e">frame records</text>
+
+  <!-- row 2: the routes and Gemini -->
+  <rect x="56" y="172" width="608" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="360" y="200" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Flask routes</text>
+  <text x="360" y="219" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">backend/app.py</text>
+
+  <rect x="716" y="172" width="168" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="800" y="200" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Gemini API</text>
+  <text x="800" y="219" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">gemini-pro</text>
+
+  <!-- row 3: what the routes call inside the process, and the speech API -->
+  <rect x="56" y="292" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="140" y="320" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">BehaviorAnalyzer</text>
+  <text x="140" y="339" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">behavior_analysis.py</text>
+
+  <rect x="276" y="292" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="360" y="320" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">sessions dict</text>
+  <text x="360" y="339" text-anchor="middle" font-size="12" fill="#52514e">in memory only</text>
+
+  <rect x="496" y="292" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="580" y="320" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Speech</text>
+  <text x="580" y="339" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">speech_processor.py</text>
+
+  <rect x="716" y="292" width="168" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="800" y="320" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Google Speech API</text>
+  <text x="800" y="339" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">recognize_google()</text>
+
+  <!-- row 4: audio devices of the machine that runs Flask -->
+  <rect x="496" y="420" width="168" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="580" y="448" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Mic + speakers</text>
+  <text x="580" y="467" text-anchor="middle" font-size="12" fill="#52514e">of the Flask machine</text>
+
+  <!-- webcam -> browser page -->
+  <line x1="224" y1="72" x2="276" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="250" y="62" text-anchor="middle" font-size="12" fill="#52514e">video</text>
+
+  <!-- browser page <-> routes -->
+  <line x1="349" y1="104" x2="349" y2="172" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="341" y="123" text-anchor="end" font-size="12" fill="#52514e">frames, answers</text>
+  <line x1="371" y1="172" x2="371" y2="104" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="379" y="123" font-size="12" fill="#52514e">metrics, feedback</text>
+
+  <!-- routes -> MongoDB or file -->
+  <polyline points="640,172 640,72 716,72" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="648" y="123" font-size="12" fill="#52514e">writes</text>
+
+  <!-- routes <-> Gemini -->
+  <line x1="664" y1="193" x2="716" y2="193" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="183" text-anchor="middle" font-size="12" fill="#52514e">prompt</text>
+  <line x1="716" y1="215" x2="664" y2="215" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="232" text-anchor="middle" font-size="12" fill="#52514e">text</text>
+
+  <!-- routes <-> BehaviorAnalyzer -->
+  <line x1="129" y1="236" x2="129" y2="292" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="121" y="268" text-anchor="end" font-size="12" fill="#52514e">frame</text>
+  <line x1="151" y1="292" x2="151" y2="236" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="159" y="268" font-size="12" fill="#52514e">metrics</text>
+
+  <!-- routes -> sessions dict -->
+  <line x1="360" y1="236" x2="360" y2="292" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="368" y="268" font-size="12" fill="#52514e">questions, metrics</text>
+
+  <!-- routes <-> speech -->
+  <line x1="569" y1="236" x2="569" y2="292" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="561" y="268" text-anchor="end" font-size="12" fill="#52514e">speak</text>
+  <line x1="591" y1="292" x2="591" y2="236" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="599" y="268" font-size="12" fill="#52514e">transcript</text>
+
+  <!-- speech <-> Google Speech API -->
+  <line x1="664" y1="313" x2="716" y2="313" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="303" text-anchor="middle" font-size="12" fill="#52514e">audio</text>
+  <line x1="716" y1="335" x2="664" y2="335" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="352" text-anchor="middle" font-size="12" fill="#52514e">text</text>
+
+  <!-- speech <-> mic and speakers -->
+  <line x1="569" y1="356" x2="569" y2="420" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="561" y="402" text-anchor="end" font-size="12" fill="#52514e">speech</text>
+  <line x1="591" y1="420" x2="591" y2="356" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="599" y="402" font-size="12" fill="#52514e">voice</text>
+
+  <!-- legend -->
+  <rect x="56" y="445" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="78" y="457" font-size="12" fill="#52514e">core logic</text>
+  <rect x="162" y="445" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="184" y="457" font-size="12" fill="#52514e">state</text>
+  <rect x="240" y="445" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="262" y="457" font-size="12" fill="#52514e">external service</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" width="920" height="468" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One frame: the browser page posts a JPEG to /api/analyze_frame. The route passes the decoded frame to the three analyzers inside BehaviorAnalyzer, which return smile_intensity, posture with slumped_time, and fidget_status. The merged metrics go back to the browser, are appended to the in-memory sessions dict, and are saved through BehaviorDatabase to MongoDB, or to a fallback file when MongoDB is not reachable.">
+  <title>How one frame is analysed</title>
+  <desc>The browser page sends a JPEG frame to the /api/analyze_frame route in app.py. The route calls FacialAnalyzer, PostureAnalyzer and HandAnalyzer, each built on one MediaPipe model, and gets one or two metric fields back from each. The route returns the metrics to the browser, appends them to the sessions dict and hands them to BehaviorDatabase, which inserts a record into MongoDB or appends it to a fallback file.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card -->
+  <rect x="0.5" y="0.5" width="919" height="467" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the three analyzers BehaviorAnalyzer owns -->
+  <rect x="236" y="28" width="668" height="120" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="252" y="50" font-size="12" fill="#898781">BehaviorAnalyzer (behavior_analysis.py)</text>
+
+  <rect x="256" y="64" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="340" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">FacialAnalyzer</text>
+  <text x="340" y="111" text-anchor="middle" font-size="12" fill="#52514e">MediaPipe FaceMesh</text>
+
+  <rect x="486" y="64" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="570" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">PostureAnalyzer</text>
+  <text x="570" y="111" text-anchor="middle" font-size="12" fill="#52514e">MediaPipe Pose</text>
+
+  <rect x="716" y="64" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="800" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">HandAnalyzer</text>
+  <text x="800" y="111" text-anchor="middle" font-size="12" fill="#52514e">MediaPipe Hands</text>
+
+  <!-- row 2: the browser page and the route -->
+  <rect x="36" y="204" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="120" y="232" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Browser page</text>
+  <text x="120" y="251" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">video-processor.js</text>
+
+  <rect x="256" y="204" width="628" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="570" y="232" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">/api/analyze_frame</text>
+  <text x="570" y="251" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">analyze_frame() in backend/app.py</text>
+
+  <!-- row 3: where the metrics end up -->
+  <rect x="36" y="324" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="120" y="352" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">sessions dict</text>
+  <text x="120" y="371" text-anchor="middle" font-size="12" fill="#52514e">in-memory metrics list</text>
+
+  <rect x="256" y="324" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="340" y="352" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Fallback file</text>
+  <text x="340" y="371" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">frame_data_&lt;id&gt;.json</text>
+
+  <rect x="486" y="324" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="570" y="352" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">BehaviorDatabase</text>
+  <text x="570" y="371" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">behavior_database.py</text>
+
+  <rect x="716" y="324" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="800" y="352" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">MongoDB</text>
+  <text x="800" y="371" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">behavior_data</text>
+
+  <!-- browser page <-> route -->
+  <line x1="204" y1="225" x2="256" y2="225" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="230" y="215" text-anchor="middle" font-size="12" fill="#52514e">JPEG</text>
+  <line x1="256" y1="247" x2="204" y2="247" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="230" y="264" text-anchor="middle" font-size="12" fill="#52514e">metrics</text>
+
+  <!-- route <-> FacialAnalyzer -->
+  <line x1="296" y1="204" x2="296" y2="128" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="288" y="180" text-anchor="end" font-size="12" fill="#52514e">frame</text>
+  <line x1="318" y1="128" x2="318" y2="204" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="326" y="180" font-size="12" fill="#52514e">smile_intensity</text>
+
+  <!-- route <-> PostureAnalyzer -->
+  <line x1="526" y1="204" x2="526" y2="128" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="518" y="180" text-anchor="end" font-size="12" fill="#52514e">frame</text>
+  <line x1="548" y1="128" x2="548" y2="204" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="556" y="180" font-size="12" fill="#52514e">posture, slumped_time</text>
+
+  <!-- route <-> HandAnalyzer -->
+  <line x1="756" y1="204" x2="756" y2="128" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="748" y="180" text-anchor="end" font-size="12" fill="#52514e">frame</text>
+  <line x1="778" y1="128" x2="778" y2="204" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="786" y="180" font-size="12" fill="#52514e">fidget_status</text>
+
+  <!-- route -> sessions dict -->
+  <polyline points="276,268 276,296 120,296 120,324" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="198" y="288" text-anchor="middle" font-size="12" fill="#52514e">appends</text>
+
+  <!-- route -> BehaviorDatabase -->
+  <line x1="570" y1="268" x2="570" y2="324" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="578" y="300" font-size="12" fill="#52514e">save_frame_data()</text>
+
+  <!-- BehaviorDatabase -> MongoDB, or the fallback file -->
+  <line x1="654" y1="356" x2="716" y2="356" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="685" y="346" text-anchor="middle" font-size="12" fill="#52514e">inserts</text>
+  <line x1="486" y1="356" x2="424" y2="356" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="455" y="346" text-anchor="middle" font-size="12" fill="#52514e">appends</text>
+
+  <!-- legend -->
+  <rect x="36" y="420" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="432" font-size="12" fill="#52514e">core logic</text>
+  <rect x="142" y="420" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="164" y="432" font-size="12" fill="#52514e">state</text>
+  <line x1="220" y1="427" x2="252" y2="427" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="262" y="432" font-size="12" fill="#52514e">used when MongoDB is not reachable</text>
+</svg>
